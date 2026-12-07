@@ -476,6 +476,21 @@ export default function Landing({ initialView = "inicio" }) {
     if (mensaje) lines.push(`• Mi situación: ${mensaje}`);
     const waText = lines.join("\n");
 
+    // Aviso por mail a través de la API propia de formularios (apimails)
+    try {
+      const copia = new FormData();
+      copia.append("form_id", "comunidad_bienestar_contacto");
+      copia.append("Nombre", nombre);
+      copia.append("Teléfono", telefono);
+      copia.append("email", email);
+      copia.append("Mensaje", mensaje);
+      fetch("https://apimails.gestion-ia.com.ar/api/v1/submit", {
+        method: "POST",
+        body: copia,
+        keepalive: true,
+      }).catch(() => {});
+    } catch (_) {}
+
     if (FORMSPREE_ENDPOINT) {
       try {
         fetch(FORMSPREE_ENDPOINT, {
